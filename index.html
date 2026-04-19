@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>College Admission Enquiry Portal</title>
+    <meta
+      name="description"
+      content="A mini web project for a college admission enquiry portal with a multi-step form and email integration."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+    ></script>
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <nav class="topbar">
+          <div>
+            <p class="eyebrow">Web Tech Mini Project</p>
+            <h1>College Admission Enquiry Portal</h1>
+          </div>
+          <div class="student-chip">
+            <span>MAIT | 6th Sem</span>
+            <strong>00314803123</strong>
+          </div>
+        </nav>
+
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <p class="lead">
+              A responsive admission enquiry portal for Maharaja Agrasen Institute
+              of Technology with a multi-step form, progress tracking, and
+              browser-based email integration.
+            </p>
+            <div class="hero-actions">
+              <a href="#enquiry-form" class="primary-btn">Start Enquiry</a>
+              <a href="#features" class="ghost-btn">View Features</a>
+            </div>
+          </div>
+
+          <aside class="info-card">
+            <p class="card-label">Portal Highlights</p>
+            <ul>
+              <li>3-step admission enquiry flow</li>
+              <li>Validation with live feedback</li>
+              <li>EmailJS integration with fallback</li>
+              <li>Submission preview and local history</li>
+            </ul>
+          </aside>
+        </section>
+      </header>
+
+      <main>
+        <section id="features" class="feature-strip">
+          <article>
+            <h2>Student Friendly</h2>
+            <p>Simple guided flow for collecting applicant, academic, and course details.</p>
+          </article>
+          <article>
+            <h2>Modern UI</h2>
+            <p>Accessible layout, progress steps, status messages, and mobile-first behavior.</p>
+          </article>
+          <article>
+            <h2>Ready To Deploy</h2>
+            <p>Static HTML, CSS, and JavaScript project compatible with GitHub Pages.</p>
+          </article>
+        </section>
+
+        <section class="portal-layout">
+          <div class="portal-copy">
+            <p class="eyebrow">Admission Desk</p>
+            <h2>Send your enquiry in minutes</h2>
+            <p>
+              Students can enter personal details, academic background, and
+              program preferences, then submit the request through a configured
+              EmailJS service or a mail client fallback.
+            </p>
+
+            <div class="checklist">
+              <div>
+                <span>01</span>
+                <p>Capture student and guardian contact information.</p>
+              </div>
+              <div>
+                <span>02</span>
+                <p>Collect qualifying exam scores and preferred department.</p>
+              </div>
+              <div>
+                <span>03</span>
+                <p>Review the enquiry before sending it to the admission team.</p>
+              </div>
+            </div>
+          </div>
+
+          <section class="form-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Enquiry Form</p>
+                <h2>Admission Request</h2>
+              </div>
+              <p class="step-indicator"><span id="current-step">1</span>/3</p>
+            </div>
+
+            <div class="progressbar" aria-hidden="true">
+              <span class="progress-fill" id="progress-fill"></span>
+            </div>
+
+            <form id="enquiry-form" novalidate>
+              <section class="form-step active" data-step="1">
+                <h3>Personal Details</h3>
+                <div class="field-grid">
+                  <label>
+                    Full Name
+                    <input type="text" name="fullName" placeholder="Enter full name" required />
+                  </label>
+                  <label>
+                    Email Address
+                    <input type="email" name="email" placeholder="student@example.com" required />
+                  </label>
+                  <label>
+                    Mobile Number
+                    <input type="tel" name="phone" placeholder="10-digit mobile number" required />
+                  </label>
+                  <label>
+                    City
+                    <input type="text" name="city" placeholder="Your city" required />
+                  </label>
+                </div>
+              </section>
+
+              <section class="form-step" data-step="2">
+                <h3>Academic Profile</h3>
+                <div class="field-grid">
+                  <label>
+                    Qualifying Exam
+                    <select name="qualification" required>
+                      <option value="">Select exam</option>
+                      <option value="Class 12">Class 12</option>
+                      <option value="Diploma">Diploma</option>
+                      <option value="JEE Main">JEE Main</option>
+                    </select>
+                  </label>
+                  <label>
+                    Percentage / Rank
+                    <input type="text" name="score" placeholder="e.g. 91% or 14523 rank" required />
+                  </label>
+                  <label>
+                    Passing Year
+                    <input type="number" name="passingYear" min="2020" max="2035" placeholder="2026" required />
+                  </label>
+                  <label>
+                    Preferred Course
+                    <select name="course" required>
+                      <option value="">Select course</option>
+                      <option value="B.Tech CSE">B.Tech CSE</option>
+                      <option value="B.Tech IT">B.Tech IT</option>
+                      <option value="B.Tech ECE">B.Tech ECE</option>
+                      <option value="B.Tech Mechanical">B.Tech Mechanical</option>
+                    </select>
+                  </label>
+                </div>
+              </section>
+
+              <section class="form-step" data-step="3">
+                <h3>Enquiry Summary</h3>
+                <div class="field-grid">
+                  <label class="full-width">
+                    Preferred Contact Method
+                    <select name="contactMode" required>
+                      <option value="">Select preference</option>
+                      <option value="Phone Call">Phone Call</option>
+                      <option value="Email">Email</option>
+                      <option value="WhatsApp">WhatsApp</option>
+                    </select>
+                  </label>
+                  <label class="full-width">
+                    Student Message
+                    <textarea
+                      name="message"
+                      rows="5"
+                      placeholder="Ask about admission process, fees, eligibility, or course details."
+                      required
+                    ></textarea>
+                  </label>
+                </div>
+
+                <div class="review-box" id="review-box"></div>
+              </section>
+
+              <div class="form-actions">
+                <button type="button" class="ghost-btn" id="prev-btn">Previous</button>
+                <button type="button" class="primary-btn" id="next-btn">Next</button>
+                <button type="submit" class="primary-btn hidden" id="submit-btn">Send Enquiry</button>
+              </div>
+
+              <p class="status-text" id="form-status" aria-live="polite"></p>
+            </form>
+          </section>
+        </section>
+
+        <section class="history-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Saved In Browser</p>
+              <h2>Recent Enquiries</h2>
+            </div>
+            <button id="clear-history" class="ghost-btn" type="button">Clear History</button>
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Maharaja Agrasen Institute of Technology | Web Tech Mini Project</p>
+        <p>Student ID: 00314803123 | Semester: 6th</p>
+      </footer>
+    </div>
+  </body>
+</html>
